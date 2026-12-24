@@ -1,5 +1,14 @@
 from .base import *
 
+DEBUG = False
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=Csv())
 
-DEBUG = True
-# Banco de dados e segurança de produção serão adicionados via variáveis de ambiente na evolução da EP02.
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': config('DB_NAME'),
+        'USER': config('DB_USER'),
+        'PASSWORD': config('DB_PASSWORD'),
+        'HOST': config('DB_PORT', default='5432')
+    }
+}
